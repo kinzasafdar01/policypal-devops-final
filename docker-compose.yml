@@ -1,0 +1,53 @@
+name: policypal
+
+services:
+  db:
+    build: ./database
+    image: policypal-db:1.0
+    environment:
+      POSTGRES_DB: policypal
+      POSTGRES_USER: policypal
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data     # data survives container removal
+    networks: [policypal-net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U policypal -d policypal"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  backend:
+    build: ./backend
+    image: policypal-backend:1.0
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CHAT_MODEL: ${CHAT_MODEL:-gemini-flash-lite-latest}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-gemini-embedding-001}
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: policypal
+      DB_USER: policypal
+      DB_PASSWORD: ${DB_PASSWORD}
+    networks: [policypal-net]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    image: policypal-frontend:1.0
+    ports:
+      - "8080:80"
+    networks: [policypal-net]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+networks:
+  policypal-net:
+    driver: bridge
+
+volumes:
+  pgdata:
+    name: policypal_pgdata

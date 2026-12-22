@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PolicyPal | Your handbook, explained</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-icon" aria-hidden="true">P</span>PolicyPal<span class="brand-tag">HR ASSISTANT</span></a><span class="demo-badge">Educational demo</span></header>
+  <main>
+    <div class="intro"><p class="eyebrow">LESS SEARCHING. MORE CLARITY.</p><h1 id="page-title">Your handbook,<br><span>explained simply.</span></h1><p class="intro-copy">Ask a question. Get a clear answer with the policy behind it.</p></div>
+    <div class="workspace">
+      <aside class="handbook-card">
+        <div class="document-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="eyebrow">YOUR SOURCE</p><h2>Demo Company <br>HR Handbook</h2><p class="muted">A small guide to everyday <br>workplace questions.</p>
+        <div class="document-meta"><span>4 pages</span><span>8 sections</span></div>
+        <a class="document-link" href="/api/handbook" target="_blank" rel="noopener">Open handbook <span aria-hidden="true">↗</span></a>
+        <div class="status-line"><span class="status-dot" id="status-dot"></span><span id="document-status" role="status">Checking handbook…</span></div>
+        <div class="note"><strong>Made for learning.</strong><p>All policies are fictional. This is not a real employer's handbook.</p></div>
+      </aside>
+      <section class="question-card" aria-labelledby="ask-title">
+        <div class="card-heading"><span class="step-label">01 / ASK</span><span class="context-label">Answers from this handbook</span></div>
+        <h2 id="ask-title">What would you like to know?</h2>
+        <form id="question-form">
+          <label for="question">Your question</label>
+          <textarea id="question" name="question" placeholder="How do I request annual leave?" maxlength="500" required rows="3"></textarea>
+          <div class="form-bottom"><span class="muted">Up to 500 characters</span><button id="ask-button" type="submit">Ask PolicyPal <span aria-hidden="true">→</span></button></div>
+        </form>
+        <p class="try-label">NEED A STARTING POINT?</p>
+        <div class="suggestions"><button type="button" data-question="How many days of annual leave are available?">Annual leave</button><button type="button" data-question="What are the normal working hours?">Working hours</button><button type="button" data-question="What should I do if my work laptop stops working?">Laptop support</button></div>
+        <div id="error" class="error" role="alert" hidden></div>
+        <div id="loading" class="loading" role="status" hidden>Finding the relevant policy and preparing your answer…</div>
+        <div class="answer-area" id="answer-area" aria-live="polite">
+          <div id="empty-state"><span class="answer-symbol" aria-hidden="true">✦</span><h3>A little clarity goes a long way.</h3><p>Your answer and supporting passages will appear here.</p></div>
+          <div id="result" hidden><p class="step-label">02 / YOUR ANSWER</p><p id="answer"></p><div id="sources"></div></div>
+        </div>
+      </section>
+    </div>
+    <footer><span>Read the source before relying on an AI answer.</span><span>Serving instance: <code id="server-id">checking…</code></span></footer>
+  </main>
+</body>
+</html>
